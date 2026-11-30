@@ -692,12 +692,11 @@ footer { padding-bottom: 2rem; font-size: .85rem; }
 .loop-stops { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .15rem 1.35rem; padding-left: 1.65rem; font-size: .85rem; }
 #loop-map { height: clamp(24rem, 67svh, 38rem); border: 1px solid var(--line); border-radius: .6rem; background: #ece3d1; }
 #loop-map[hidden] { display: none; }
-.map-note { margin: .55rem 0 1rem; font-size: .9rem; }
 .route-pin { display: grid; place-items: center; border-radius: 50%; border: 2px solid white; box-shadow: 0 1px 5px #49332b99; background: #8d3924; color: white; font-weight: 700; }
 .route-pin:focus-visible { outline: 3px solid #143f71; }
 .map-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .65rem; }
 .map-controls button { font: inherit; font-size: .9rem; color: var(--rust); border: 1px solid var(--line); border-radius: .35rem; background: white; padding: .25rem .7rem; cursor: pointer; }
-@media print { #loop-map, .map-controls { display: none; } }
+@media print { #loop-map, .map-controls { display: none; } #loop-static[hidden] { display: block; } }
 @media print { header { background: white; color: black; } nav, footer { display: none; } tr, h2 { break-inside: avoid; } }
 </style>
 </head>
@@ -753,7 +752,6 @@ footer { padding-bottom: 2rem; font-size: .85rem; }
 </div>
 <div id="loop-map" aria-label="从拉斯维加斯出发并返回的自驾环线地图" hidden></div>
 <p id="map-fallback" hidden>底图暂时无法加载，仍可查看交互路线，也可以切回静态地图。</p>
-<p class="map-note">路线沿规划道路绘制，出发前请核实冬季路况和开放情况。</p>
 </figure>
 </section><section id="section-3"><h2>总行程</h2>
 <div class="table-wrap"><table role="table">
@@ -1266,6 +1264,7 @@ if (window.L) {
   fitAgain = () => { map.invalidateSize(); fit(); };
   fit();
   }
+  toggle.click();
 }
 </script>
 </body>
