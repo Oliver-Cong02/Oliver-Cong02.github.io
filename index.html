@@ -371,6 +371,37 @@
         }
         .pub-links .course:hover { background: #e6e0d4; }
 
+        .pub-entry {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            grid-template-areas: "figure heading" "figure resources";
+            gap: 12px 24px;
+        }
+        .pub-entry .pub-thumb { grid-area: figure; }
+        .pub-entry .pub-thumb img { max-height: 150px; object-fit: contain; }
+        .pub-entry header { grid-area: heading; }
+        .pub-entry .pub-title { font-size: 17px; line-height: 1.35; text-wrap: pretty; }
+        .pub-entry .pub-authors { margin: 0; color: var(--text-secondary); }
+        .pub-entry .pub-authors span { display: inline-block; }
+        .pub-entry .pub-status {
+            margin-bottom: 5px;
+            color: #2d6a4f;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .pub-entry .pub-resources { grid-area: resources; }
+        .pub-entry .pub-links { gap: 6px; }
+        .pub-entry .pub-links a { background: #e8eef8; color: #325987; }
+        .pub-entry .pub-links a:hover { background: #d0def0; }
+
+        @media (max-width: 768px) {
+            .pub-entry {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-areas: "heading" "figure" "resources";
+            }
+            .pub-entry .pub-thumb img { height: auto; max-height: 145px; }
+        }
+
         /* ── Experience ── */
         .exp-cards {
             display: flex;
@@ -621,37 +652,60 @@
 
         <div id="pub-cards">
 
-            <div class="pub-card" data-year="2026" data-selected="false">
+            <div class="pub-card pub-entry" data-year="2026" data-selected="false">
                 <div class="pub-thumb">
                     <img src="static/image/ropsd.png" alt="R-OPSD">
                 </div>
-                <div class="pub-details">
+                <header>
+                    <p class="pub-status">Under review, 2026</p>
                     <h3 class="pub-title">R-OPSD: Realizable On-Policy Self-Distillation for Diffusion Models</h3>
                     <p class="pub-authors">
-                        Cheng Wan, <span class="me">Xiaoyan Cong</span>, Zhiqi Li, Zhexiao Xiong,
-                        Yiyang Fan, Ajinkya Kale, Qingyu Zhao, and Huijuan Huang
+                        <span>Cheng Wan,</span>
+                        <span class="me">Xiaoyan Cong,</span>
+                        <span>Zhiqi Li,</span>
+                        <span>Zhexiao Xiong,</span>
+                        <span>Yiyang Fan,</span>
+                        <span>Ajinkya Kale,</span>
+                        <span>Qingyu Zhao,</span>
+                        <span>Huijuan Huang</span>
                     </p>
+                </header>
+                <div class="pub-resources">
                     <div class="pub-links">
-                        <span class="venue">Under review, 2026</span>
                         <a class="project" href="https://r-opsd.github.io/">Project</a>
                     </div>
                 </div>
             </div>
 
-            <div class="pub-card" data-year="2026" data-selected="false">
+            <div class="pub-card pub-entry" data-year="2026" data-selected="false">
                 <div class="pub-thumb">
                     <img src="static/image/fusereg-fuselift.png" alt="FuseReg and FuseLift">
                 </div>
-                <div class="pub-details">
+                <header>
+                    <p class="pub-status">arXiv 2026</p>
                     <h3 class="pub-title">Rethinking the Reconstruction–Generation Gap in Representation Autoencoders</h3>
                     <p class="pub-authors">
-                        Hongyang Du, Yunfei Xie, Junjie Ye, Jiawei Yang, <span class="me">Xiaoyan Cong</span>,
-                        Haodong Zhang, Yongchao Huang, Haiyu Wu, Zongxia Li, Shihang Gui, Dawei Liu,
-                        Runhao Li, Jingcheng Ni, Chen Wei, Randall Balestriero, Yue Wang
+                        <span>Hongyang Du,</span>
+                        <span>Yunfei Xie,</span>
+                        <span>Junjie Ye,</span>
+                        <span>Jiawei Yang,</span>
+                        <span class="me">Xiaoyan Cong,</span>
+                        <span>Haodong Zhang,</span>
+                        <span>Yongchao Huang,</span>
+                        <span>Haiyu Wu,</span>
+                        <span>Zongxia Li,</span>
+                        <span>Shihang Gui,</span>
+                        <span>Dawei Liu,</span>
+                        <span>Runhao Li,</span>
+                        <span>Jingcheng Ni,</span>
+                        <span>Chen Wei,</span>
+                        <span>Randall Balestriero,</span>
+                        <span>Yue Wang</span>
                     </p>
+                </header>
+                <div class="pub-resources">
                     <p class="pub-tldr"><strong>TL;DR</strong> SOTA 0.984 gfid! We were one affine away from the best generator.</p>
                     <div class="pub-links">
-                        <a class="venue" href="https://arxiv.org/abs/2609.31620">arXiv 2026</a>
                         <a class="project" href="https://hongyang-du.github.io/FuseLift/">Blog</a>
                         <a class="arxiv" href="https://arxiv.org/abs/2609.31620">Paper</a>
                         <a class="code" href="https://github.com/Hongyang-Du/FuseLift">GitHub</a>
